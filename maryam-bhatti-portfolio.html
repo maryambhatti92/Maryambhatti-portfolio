@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maryam Saeed Bhatti — Technical Support Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12182B;
+    --ink-soft:#1B2340;
+    --paper:#F5F6F8;
+    --paper-dim:#E9EBF0;
+    --card:#FFFFFF;
+    --signal:#2F6FED;
+    --signal-dim:#dbe6fd;
+    --amber:#D98E2B;
+    --slate:#5A6272;
+    --line:#D7DAE1;
+    --line-dark:#2A3350;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- status bar ---------- */
+  .statusbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:var(--paper);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .statusbar-inner{
+    max-width:960px;margin:0 auto;padding:10px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.04em;
+  }
+  .status-left{display:flex;align-items:center;gap:10px;}
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#3ED598;
+    box-shadow:0 0 0 0 rgba(62,213,152,.6);
+    animation:pulse 2.2s infinite;
+    flex-shrink:0;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(62,213,152,.55);}
+    70%{box-shadow:0 0 0 7px rgba(62,213,152,0);}
+    100%{box-shadow:0 0 0 0 rgba(62,213,152,0);}
+  }
+  .status-nav{display:flex;gap:22px;}
+  .status-nav a{opacity:.75;transition:opacity .15s;}
+  .status-nav a:hover{opacity:1;}
+  @media (max-width:640px){ .status-nav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--signal);margin-bottom:22px;display:block;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(42px,7vw,74px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:11ch;
+  }
+  .role{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(20px,2.6vw,26px);
+    color:var(--slate);
+    margin-top:18px;
+  }
+  .lede{
+    max-width:56ch;
+    margin-top:26px;
+    font-size:17px;
+    color:#333A4D;
+  }
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:36px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    border:1px solid var(--line);
+    padding:8px 13px;
+    border-radius:var(--radius);
+    background:var(--card);
+    color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .chip a:hover{color:var(--signal);}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex;align-items:baseline;gap:16px;
+    margin-bottom:34px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--signal);
+  }
+  h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:28px;
+    letter-spacing:-.01em;
+  }
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* summary */
+  .summary p{font-size:17.5px;max-width:64ch;color:#28304A;}
+  .summary p + p{margin-top:16px;}
+
+  /* skills */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-card{
+    background:var(--card);
+    padding:22px 24px;
+  }
+  .skill-mod{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--amber);
+    letter-spacing:.04em;
+    display:block;
+    margin-bottom:12px;
+  }
+  .skill-mod::before{content:"// ";color:var(--slate);}
+  .tag-list{display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{
+    font-size:13px;
+    padding:5px 10px;
+    background:var(--paper-dim);
+    border-radius:var(--radius);
+    color:var(--ink-soft);
+  }
+
+  /* experience */
+  .job{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:28px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .job:first-of-type{border-top:1px solid var(--line);}
+  .job-time{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    color:var(--slate);
+    padding-top:4px;
+  }
+  .job-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+  }
+  .job-company{
+    font-size:14.5px;
+    color:var(--signal);
+    margin-top:2px;
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .job ul{list-style:none;}
+  .job li{
+    position:relative;
+    padding-left:16px;
+    font-size:15px;
+    color:#333A4D;
+    margin-bottom:9px;
+  }
+  .job li::before{
+    content:"–";
+    position:absolute;left:0;color:var(--slate);
+  }
+  @media (max-width:640px){
+    .job{grid-template-columns:1fr;gap:6px;}
+  }
+
+  /* education */
+  .edu-item{
+    display:flex;justify-content:space-between;gap:20px;
+    padding:16px 0;border-top:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .edu-item:last-child{border-bottom:1px solid var(--line);}
+  .edu-name{font-weight:600;font-size:15.5px;}
+  .edu-school{font-size:14px;color:var(--slate);margin-top:2px;}
+  .edu-time{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;color:var(--slate);white-space:nowrap;
+  }
+  .edu-verify{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--signal);margin-top:3px;display:inline-block;
+  }
+
+  /* footer / contact */
+  footer{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0 40px;
+  }
+  footer h2{color:var(--paper);}
+  footer .section-num{color:#7FA3F5;}
+  .foot-lede{color:#B9C0D6;max-width:50ch;font-size:16px;margin-bottom:34px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px;}
+  .foot-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    border:1px solid var(--line-dark);
+    padding:10px 15px;border-radius:var(--radius);
+    color:var(--paper);
+    transition:border-color .15s, color .15s;
+  }
+  .foot-chip:hover{border-color:var(--signal);color:#9EBBFB;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;color:#6C7796;
+    border-top:1px solid var(--line-dark);
+    padding-top:22px;flex-wrap:wrap;gap:8px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .dot{animation:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="statusbar-inner">
+    <div class="status-left">
+      <span class="dot" aria-hidden="true"></span>
+      <span>STATUS: OPEN TO OPPORTUNITIES · TORONTO, ON</span>
+    </div>
+    <nav class="status-nav">
+      <a href="#summary">Summary</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <span class="eyebrow mono">Incident Resolution · Root Cause Analysis · Systems Support</span>
+  <h1>Maryam Saeed&nbsp;Bhatti</h1>
+  <div class="role">Technical Support Analyst</div>
+  <p class="lede">Five-plus years diagnosing and resolving issues across financial-services applications, enterprise systems, and end-user environments — with the development background to trace a problem to its root, not just its symptom.</p>
+  <div class="contact-row">
+    <span class="chip">Toronto, ON · M5J 2L4</span>
+    <span class="chip"><a href="tel:+14374270721">+1 (437) 427-0721</a></span>
+    <span class="chip"><a href="mailto:maryambhatti92@gmail.com">maryambhatti92@gmail.com</a></span>
+    <span class="chip">LinkedIn</span>
+  </div>
+</header>
+
+<section id="summary" class="wrap reveal">
+  <div class="section-head">
+    <span class="section-num mono">01</span>
+    <h2>Summary</h2>
+  </div>
+  <div class="summary">
+    <p>Technology professional bridging software development, systems troubleshooting, and end-user support within Agile, financial-services environments — including S&P Global. Practiced in root cause analysis, incident resolution, database administration, and API integrations.</p>
+    <p>Comfortable configuring Windows and Azure enterprise systems, writing documentation people actually use, and working across teams to keep operations running and IT-compliant.</p>
+  </div>
+</section>
+
+<section id="skills" class="wrap reveal">
+  <div class="section-head">
+    <span class="section-num mono">02</span>
+    <h2>Skills</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <span class="skill-mod">it_support.stack</span>
+      <div class="tag-list">
+        <span class="tag">Incident investigation</span>
+        <span class="tag">Root cause analysis</span>
+        <span class="tag">Request fulfillment</span>
+        <span class="tag">Hardware/software config</span>
+        <span class="tag">Preventative maintenance</span>
+        <span class="tag">ServiceNow</span>
+        <span class="tag">Onboarding / offboarding</span>
+        <span class="tag">End-user training docs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-mod">enterprise_systems.stack</span>
+      <div class="tag-list">
+        <span class="tag">Microsoft 365</span>
+        <span class="tag">SharePoint</span>
+        <span class="tag">Windows enterprise environments</span>
+        <span class="tag">CRM systems</span>
+        <span class="tag">Team Foundation Server</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-mod">networking.stack</span>
+      <div class="tag-list">
+        <span class="tag">TCP/IP</span>
+        <span class="tag">Server configuration</span>
+        <span class="tag">Domain & DNS</span>
+        <span class="tag">SSL installation</span>
+        <span class="tag">RESTful APIs</span>
+        <span class="tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-mod">development.stack</span>
+      <div class="tag-list">
+        <span class="tag">C#</span>
+        <span class="tag">.NET Core</span>
+        <span class="tag">SQL</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">XML</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-mod">databases_tooling.stack</span>
+      <div class="tag-list">
+        <span class="tag">SQL Server</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Visual Studio</span>
+        <span class="tag">Git</span>
+        <span class="tag">SSMS</span>
+        <span class="tag">Selenium</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <span class="skill-mod">methodology.stack</span>
+      <div class="tag-list">
+        <span class="tag">Agile (Scrum, SAFe)</span>
+        <span class="tag">ITSM workflows</span>
+        <span class="tag">TDD</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap reveal">
+  <div class="section-head">
+    <span class="section-num mono">03</span>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Nov 2024 – Mar 2025</div>
+    <div>
+      <div class="job-title">Software Developer Volunteer</div>
+      <div class="job-company">AMAL Initiative</div>
+      <ul>
+        <li>Sole point of contact for troubleshooting and maintaining the organization's website, resolving user-reported issues and lifting client satisfaction by 30%.</li>
+        <li>Gathered requirements directly from stakeholders, translating reported problems into prioritized, documented fixes.</li>
+        <li>Tested front-end issues against accessibility and usability standards for a consistent end-user experience.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Mar 2022 – Jan 2023</div>
+    <div>
+      <div class="job-title">Software Developer II</div>
+      <div class="job-company">S&P Global</div>
+      <ul>
+        <li>Supported and resolved issues across two data-intensive financial applications in a regulated environment.</li>
+        <li>Investigated and resolved production defects through root cause analysis and targeted testing, reducing recurring issues across sprint releases.</li>
+        <li>Built and supported the internal "Hydra" reporting tool on Azure, improving issue tracking and asset visibility for the support team.</li>
+        <li>Partnered cross-functionally to resolve source-control conflicts and keep workflows standards-compliant.</li>
+        <li>Presented technical support solutions during the S&P Global–IHS Markit merger, aligning cross-department processes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Jul 2018 – Jul 2021</div>
+    <div>
+      <div class="job-title">Senior Software Developer (Contract)</div>
+      <div class="job-company">Sequware</div>
+      <ul>
+        <li>Owned troubleshooting, configuration, and performance tuning for a desktop and web after-sales application, improving scalability by 20%.</li>
+        <li>Led incident investigation and resolution to protect data integrity and security.</li>
+        <li>Managed live server configuration, domain settings, and SSL installation.</li>
+        <li>Delivered user training sessions and authored reference documentation for end users.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Jun 2016 – Feb 2017</div>
+    <div>
+      <div class="job-title">Software Developer</div>
+      <div class="job-company">COMSATS University</div>
+      <ul>
+        <li>Maintained a student fee management system, resolving data integrity issues through back-end and database troubleshooting.</li>
+        <li>Diagnosed and resolved defects across two banking-integration APIs with financial institutions, improving data integrity and system availability.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Aug 2015 – May 2016</div>
+    <div>
+      <div class="job-title">Software Engineer</div>
+      <div class="job-company">DPL IT Ltd.</div>
+      <ul>
+        <li>Maintained a data-intensive business insight tool within an Agile support model.</li>
+        <li>Integrated the Facebook AdWords API, resolving data processing issues affecting customer-facing reports.</li>
+        <li>Optimized stored procedures to resolve recurring performance bottlenecks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="job">
+    <div class="job-time mono">Oct 2014 – Aug 2015</div>
+    <div>
+      <div class="job-title">Software Engineer</div>
+      <div class="job-company">Makkays</div>
+      <ul>
+        <li>Diagnosed and resolved recurring incidents on a legacy ERP system through detailed code and process review.</li>
+        <li>Maintained account system features, improving system availability and performance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="wrap reveal">
+  <div class="section-head">
+    <span class="section-num mono">04</span>
+    <h2>Education & Training</h2>
+  </div>
+
+  <div class="edu-item">
+    <div>
+      <div class="edu-name">Micro-credential, AI and Innovation</div>
+      <div class="edu-school">Rotman School of Management, University of Toronto</div>
+    </div>
+    <div class="edu-time">Aug 2026 – Present</div>
+  </div>
+  <div class="edu-item">
+    <div>
+      <div class="edu-name">Micro-credential, Not-for-Profit Management</div>
+      <div class="edu-school">Rotman School of Management, University of Toronto</div>
+    </div>
+    <div class="edu-time">Oct 2025 – Present</div>
+  </div>
+  <div class="edu-item">
+    <div>
+      <div class="edu-name">Micro-credential, Digital Fluency for the Workplace</div>
+      <div class="edu-school">Humber College, Toronto</div>
+    </div>
+    <div class="edu-time">Oct 2025 – Present</div>
+  </div>
+  <div class="edu-item">
+    <div>
+      <div class="edu-name">Master of Software Engineering</div>
+      <div class="edu-school">COMSATS University, Islamabad, Pakistan</div>
+      <span class="edu-verify">Verified — World Education Services (WES), Canada</span>
+    </div>
+    <div class="edu-time">2015 – 2020</div>
+  </div>
+  <div class="edu-item">
+    <div>
+      <div class="edu-name">Bachelor of Software Engineering</div>
+      <div class="edu-school">Fatima Jinnah Women University, Rawalpindi, Pakistan</div>
+      <span class="edu-verify">Verified — World Education Services (WES), Canada</span>
+    </div>
+    <div class="edu-time"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">05</span>
+      <h2>Contact</h2>
+    </div>
+    <p class="foot-lede">Based in Toronto and open to technical support, systems, and IT analyst roles. Reach out directly — response time is fast.</p>
+    <div class="foot-links">
+      <a class="foot-chip" href="mailto:maryambhatti92@gmail.com">maryambhatti92@gmail.com</a>
+      <a class="foot-chip" href="tel:+14374270721">+1 (437) 427-0721</a>
+      <span class="foot-chip">LinkedIn</span>
+      <span class="foot-chip">Toronto, ON M5J 2L4</span>
+    </div>
+    <div class="foot-bottom">
+      <span>MARYAM SAEED BHATTI</span>
+      <span>LAST UPDATED · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  items.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
